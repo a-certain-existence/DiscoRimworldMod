@@ -212,14 +212,16 @@ namespace Disco
                 }
                 try
                 {
-                    bool tickNow = true;
-                    if (!Settings.GameSpeedAffectsMusic)
+                    bool tickNow = Settings.GameSpeedAffectsMusic;
+
+                    if (!tickNow)
                     {
-                        if (tickCounter % (int)Find.TickManager.TickRateMultiplier != 0)
-                            tickNow = false;
+                        int tickRateMultiplier = (int)Find.TickManager.TickRateMultiplier;
+
+                        tickNow = tickRateMultiplier != 0 && tickCounter % tickRateMultiplier == 0;
                     }
 
-                    if(tickNow)
+                    if (tickNow)
                         TickFloor();
                 }
                 catch (Exception e)
